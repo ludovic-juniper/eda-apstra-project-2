@@ -1,17 +1,26 @@
 ---
 ## Create token for Tower
-- name: Create a new token using username/password
+#- name: Create a new token using username/password
   #awx.awx.token:
+  #  controller_host: "{{ automation_controller_host }}"
+  #  controller_username: "{{ automation_controller_username }}"
+  #  controller_password: "{{ automation_controller_password }}"
+  #  description: "new token automated"
+  #  scope: "write"
+  #  state: present
+  #  validate_certs: false
+  #register: token_result
+- name: Create a new token using username/password
   ansible.platform.token:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     description: "new token automated"
     scope: "write"
     state: present
     validate_certs: false
   register: token_result
-
+  
 ## Create cretdential using Tower token for EDA
 - name: Create RH AAP credential
   ansible.eda.credential:
