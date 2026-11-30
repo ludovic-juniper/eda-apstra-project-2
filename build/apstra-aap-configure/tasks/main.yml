@@ -12,7 +12,7 @@
   #register: token_result
 - name: Create a new token using username/password
   ansible.platform.token:
-    aap_host: "{{ automation_controller_host }}"
+    aap_hostname: "{{ automation_controller_host }}"
     aap_username: "{{ automation_controller_username }}"
     aap_password: "{{ automation_controller_password }}"
     description: "new token automated"
