@@ -11,14 +11,14 @@ apstra_blueprint_name: "HPE_RH_IBM"
 kubernetes_host: "https://api.hpe-rh-ibm.mop-dev.techzone.ibm.com:6443"
 
 # Ansible Automation Controller(Ansible Tower) Configuration
-automation_controller_host: "https://aap-hpe-rh-ibm-aap.apps.hpe-rh-ibm.mop-dev.techzone.ibm.com"
+automation_controller_host: "https://aap-hpe-rh-ibm-aap.apps.hpe-rh-ibm.mop-dev.techzone.ibm.com/"
 automation_controller_username: "admin"
 automation_controller_password: "IxwTRCYzxK8QuaIQIUyhTsergc1mWWCI"
 execution_environment_image_url: "quay.io/bertacchini/apstra/apstra-ee:lastest"
 
 # Ansible Automation Decisions(Ansible EDA) Configuration
 #eda_controller_host: "https://ansible-automation-eda-aap-dev.apps.sno-ana.mop-dev.techzone.ibm.com/"
-eda_controller_host: "https://aap-hpe-rh-ibm-aap.apps.hpe-rh-ibm.mop-dev.techzone.ibm.com"
+eda_controller_host: "https://aap-hpe-rh-ibm-aap.apps.hpe-rh-ibm.mop-dev.techzone.ibm.com/"
 eda_controller_username: "admin"
 #eda_controller_password: "5WiC7KnI1dqFQLB1THPDyjlA0V76C2yB"
 eda_controller_password: "IxwTRCYzxK8QuaIQIUyhTsergc1mWWCI"
