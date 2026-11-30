@@ -1,7 +1,8 @@
 ---
 ## Create token for Tower
 - name: Create a new token using username/password
-  awx.awx.token:
+  #awx.awx.token:
+  ansible.controller.token:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
     controller_password: "{{ automation_controller_password }}"
