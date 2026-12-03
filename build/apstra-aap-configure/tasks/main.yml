@@ -22,6 +22,19 @@
   register: token_result
   
 ## Create cretdential using Tower token for EDA
+#- name: Create RH AAP credential
+#  ansible.eda.credential:
+#    controller_host: "{{ eda_controller_host }}"
+#    controller_username: "{{ eda_controller_username }}"
+#    controller_password: "{{ eda_controller_password }}"
+#    name: "rhaap-token"
+#    description: "token for rh aap"
+#    inputs:
+#      host: "{{ controller_api }}"
+#      oauth_token: "{{ ansible_facts.controller_token.token }}"
+#    credential_type_name: "Red Hat Ansible Automation Platform"
+#    organization_name: Default
+#    validate_certs: false
 - name: Create RH AAP credential
   ansible.eda.credential:
     controller_host: "{{ eda_controller_host }}"
@@ -31,7 +44,7 @@
     description: "token for rh aap"
     inputs:
       host: "{{ controller_api }}"
-      oauth_token: "{{ ansible_facts.controller_token.token }}"
+      oauth_token: "{{ ansible_facts.aap_token.token }}"
     credential_type_name: "Red Hat Ansible Automation Platform"
     organization_name: Default
     validate_certs: false
