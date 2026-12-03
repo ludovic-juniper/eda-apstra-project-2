@@ -91,6 +91,7 @@
     state: present
     organization_name: "{{ organization_name }}"
     validate_certs: false
+    restart: true
 
 ## Create Credential Type in Automation Controller
 - name: Add Credentials Type Apstra Juniper
