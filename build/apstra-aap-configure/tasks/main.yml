@@ -1,16 +1,10 @@
 ---
 ## Create token for Tower
-#- name: Create a new token using username/password
-  #awx.awx.token:
-  #  controller_host: "{{ automation_controller_host }}"
-  #  controller_username: "{{ automation_controller_username }}"
-  #  controller_password: "{{ automation_controller_password }}"
-  #  description: "new token automated"
-  #  scope: "write"
-  #  state: present
-  #  validate_certs: false
-  #register: token_result
 - name: Create a new token using username/password
+#  awx.awx.token:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
   ansible.platform.token:
     aap_hostname: "{{ automation_controller_host }}"
     aap_username: "{{ automation_controller_username }}"
@@ -22,20 +16,11 @@
   register: token_result
   
 ## Create cretdential using Tower token for EDA
-#- name: Create RH AAP credential
+- name: Create RH AAP credential
 #  ansible.eda.credential:
 #    controller_host: "{{ eda_controller_host }}"
 #    controller_username: "{{ eda_controller_username }}"
 #    controller_password: "{{ eda_controller_password }}"
-#    name: "rhaap-token"
-#    description: "token for rh aap"
-#    inputs:
-#      host: "{{ controller_api }}"
-#      oauth_token: "{{ ansible_facts.controller_token.token }}"
-#    credential_type_name: "Red Hat Ansible Automation Platform"
-#    organization_name: Default
-#    validate_certs: false
-- name: Create RH AAP credential
   ansible.eda.credential:
     controller_host: "{{ eda_controller_host }}"
     controller_username: "{{ eda_controller_username }}"
@@ -95,10 +80,14 @@
 
 ## Create Credential Type in Automation Controller
 - name: Add Credentials Type Apstra Juniper
-  awx.awx.credential_type:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+#  awx.awx.credential_type:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
+  ansible.platform.credential_type:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "Apstra Juniper"
     description: "Apstra API and Credetials"
     inputs: "{{ lookup('file', 'files/cred_input_config.json') }}"        
@@ -106,12 +95,15 @@
     validate_certs: false
     kind: "cloud"
 
-## Create Credentials in Automation Controller
 - name: Add Apstra Juniper Credential
-  awx.awx.credential:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+#  awx.awx.credential:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
+  ansible.platform.credential:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "apstra-cred"
     description: "credentials for apstra"
     credential_type: "Apstra Juniper"
@@ -123,10 +115,14 @@
     organization: "{{ organization_name }}"
 
 - name: Add OpenShift or Kubernetes API Bearer Token Credential
-  awx.awx.credential:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+#  awx.awx.credential:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
+  ansible.platform.credential:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "apstra-openshift-cred"
     description: "credentials for OpenShift cluster"
     credential_type: "OpenShift or Kubernetes API Bearer Token"
@@ -141,10 +137,14 @@
 
 ## Create Inventory in Automation Controller
 - name: Add Inventory to Controller Instance
-  awx.awx.inventory:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+#  ansible.controller.inventory:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
+  ansible.platform.inventory:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "Apstra Inventory"
     description: "Inventory for Apstra EDA"
     organization: "{{ organization_name }}"
@@ -155,20 +155,28 @@
 
 ## Create Execution Environment in Automation Controller
 - name: Add EE to the Controller Instance
-  awx.awx.execution_environment:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+#  awx.awx.execution_environment:
+#    controller_host: "{{ automation_controller_host }}"
+#    controller_username: "{{ automation_controller_username }}"
+#    controller_password: "{{ automation_controller_password }}"
+  ansible.platform.execution_environment:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "apstra-ee"
     image: "{{ execution_environment_image_url }}"
     validate_certs: false
 
 ## Create Project in in Automation Controller
 - name: Add a Project in Automation Controller
-  tower_project:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  # tower_project:
+  #  controller_host: "{{ automation_controller_host }}"
+  #  controller_username: "{{ automation_controller_username }}"
+  #  controller_password: "{{ automation_controller_password }}"
+  ansible.platform.controller_project:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "apstra-eda-project"
     description: "Foo bar project"
     organization: "{{ organization_name }}"
@@ -181,10 +189,14 @@
 
 # Create Job Templates in Automation Controller
 - name: Create Security Zone Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "create-vrf"
     description: "create securityzone/vrf in Apstra"
     job_type: "run"
@@ -197,10 +209,14 @@
     execution_environment: "apstra-ee"
     ask_variables_on_launch: true
 - name: Create Delete Security Zone Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+  #  controller_host: "{{ automation_controller_host }}"
+  #  controller_username: "{{ automation_controller_username }}"
+  #  controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "delete-vrf"
     description: "delete securityzone/vrf in Apstra"
     job_type: "run"
@@ -214,10 +230,14 @@
     ask_variables_on_launch: true
 
 - name: Create Virtual Network Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "create-vnet"
     description: "create virtual network in Apstra"
     job_type: "run"
@@ -231,10 +251,14 @@
     ask_variables_on_launch: true
 
 - name: Delete Virtual Network Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "delete-vnet"
     description: "delete virtual network in Apstra"
     job_type: "run"
@@ -248,10 +272,14 @@
     ask_variables_on_launch: true
 
 - name: Create Connectivity Template Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "create-connectivity-template"
     description: "Create connecitivity template in Apstra"
     job_type: "run"
@@ -265,10 +293,14 @@
     ask_variables_on_launch: true
 
 - name: Delete Connectivity Template Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "delete-connectivity-template"
     description: "delete connectivity template in Apstra"
     job_type: "run"
@@ -282,10 +314,14 @@
     ask_variables_on_launch: true
 
 - name: Create Init Done Job Template
-  tower_job_template:
-    controller_host: "{{ automation_controller_host }}"
-    controller_username: "{{ automation_controller_username }}"
-    controller_password: "{{ automation_controller_password }}"
+  #tower_job_template:
+    #controller_host: "{{ automation_controller_host }}"
+    #controller_username: "{{ automation_controller_username }}"
+    #controller_password: "{{ automation_controller_password }}"
+  ansible.platform.job_template:
+    aap_host: "{{ automation_controller_host }}"
+    aap_username: "{{ automation_controller_username }}"
+    aap_password: "{{ automation_controller_password }}"
     name: "init-done"
     description: "sync all the objects in Apstra"
     job_type: "run"
