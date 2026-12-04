@@ -17,10 +17,6 @@
   
 ## Create cretdential using Tower token for EDA
 - name: Create RH AAP credential
-#  ansible.eda.credential:
-#    controller_host: "{{ eda_controller_host }}"
-#    controller_username: "{{ eda_controller_username }}"
-#    controller_password: "{{ eda_controller_password }}"
   ansible.eda.credential:
     controller_host: "{{ eda_controller_host }}"
     controller_username: "{{ eda_controller_username }}"
@@ -81,9 +77,6 @@
 ## Create Credential Type in Automation Controller
 - name: Add Credentials Type Apstra Juniper
 #  awx.awx.credential_type:
-#    controller_host: "{{ automation_controller_host }}"
-#    controller_username: "{{ automation_controller_username }}"
-#    controller_password: "{{ automation_controller_password }}"
   ansible.controller.credential_type:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -97,9 +90,6 @@
 
 - name: Add Apstra Juniper Credential
 #  awx.awx.credential:
-#    controller_host: "{{ automation_controller_host }}"
-#    controller_username: "{{ automation_controller_username }}"
-#    controller_password: "{{ automation_controller_password }}"
   ansible.controller.credential:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -116,9 +106,6 @@
 
 - name: Add OpenShift or Kubernetes API Bearer Token Credential
 #  awx.awx.credential:
-#    controller_host: "{{ automation_controller_host }}"
-#    controller_username: "{{ automation_controller_username }}"
-#    controller_password: "{{ automation_controller_password }}"
   ansible.controller.credential:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -136,10 +123,6 @@
 
 ## Create Inventory in Automation Controller
 - name: Add Inventory to Controller Instance
-#  ansible.controller.inventory:
-#    controller_host: "{{ automation_controller_host }}"
-#    controller_username: "{{ automation_controller_username }}"
-#    controller_password: "{{ automation_controller_password }}"
   ansible.controller.inventory:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -153,10 +136,6 @@
 
 ## Create Execution Environment in Automation Controller
 - name: Add EE to the Controller Instance
-#  awx.awx.execution_environment:
-#    controller_host: "{{ automation_controller_host }}"
-#    controller_username: "{{ automation_controller_username }}"
-#    controller_password: "{{ automation_controller_password }}"
   ansible.controller.execution_environment:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -168,9 +147,6 @@
 ## Create Project in in Automation Controller
 - name: Add a Project in Automation Controller
   # tower_project:
-  #  controller_host: "{{ automation_controller_host }}"
-  #  controller_username: "{{ automation_controller_username }}"
-  #  controller_password: "{{ automation_controller_password }}"
   ansible.controller.project:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -188,9 +164,6 @@
 # Create Job Templates in Automation Controller
 - name: Create Security Zone Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -208,9 +181,6 @@
     ask_variables_on_launch: true
 - name: Create Delete Security Zone Job Template
   #tower_job_template:
-  #  controller_host: "{{ automation_controller_host }}"
-  #  controller_username: "{{ automation_controller_username }}"
-  #  controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -229,9 +199,6 @@
 
 - name: Create Virtual Network Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -250,9 +217,6 @@
 
 - name: Delete Virtual Network Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -271,9 +235,6 @@
 
 - name: Create Connectivity Template Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -292,9 +253,6 @@
 
 - name: Delete Connectivity Template Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
@@ -313,9 +271,6 @@
 
 - name: Create Init Done Job Template
   #tower_job_template:
-    #controller_host: "{{ automation_controller_host }}"
-    #controller_username: "{{ automation_controller_username }}"
-    #controller_password: "{{ automation_controller_password }}"
   ansible.controller.job_template:
     controller_host: "{{ automation_controller_host }}"
     controller_username: "{{ automation_controller_username }}"
