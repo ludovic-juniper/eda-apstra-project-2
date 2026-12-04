@@ -84,7 +84,7 @@
 #    controller_host: "{{ automation_controller_host }}"
 #    controller_username: "{{ automation_controller_username }}"
 #    controller_password: "{{ automation_controller_password }}"
-  ansible.platform.credential_type:
+  ansible.platform.controller_credential_type:
     aap_host: "{{ automation_controller_host }}"
     aap_username: "{{ automation_controller_username }}"
     aap_password: "{{ automation_controller_password }}"
@@ -100,7 +100,7 @@
 #    controller_host: "{{ automation_controller_host }}"
 #    controller_username: "{{ automation_controller_username }}"
 #    controller_password: "{{ automation_controller_password }}"
-  ansible.platform.credential:
+  ansible.platform.controller_credential:
     aap_host: "{{ automation_controller_host }}"
     aap_username: "{{ automation_controller_username }}"
     aap_password: "{{ automation_controller_password }}"
@@ -119,7 +119,7 @@
 #    controller_host: "{{ automation_controller_host }}"
 #    controller_username: "{{ automation_controller_username }}"
 #    controller_password: "{{ automation_controller_password }}"
-  ansible.platform.credential:
+  ansible.platform.controller_credential:
     aap_host: "{{ automation_controller_host }}"
     aap_username: "{{ automation_controller_username }}"
     aap_password: "{{ automation_controller_password }}"
